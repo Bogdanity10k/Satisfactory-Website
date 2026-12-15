@@ -1,0 +1,182 @@
+:root {
+    --orange: #D97706;
+    --hover_orange: #b86500;
+    --click_orange: #a05c00;
+    --background: #1F2428;
+    --navbar: #14171A;
+    --footer: #2B3137;
+    --card: #1a1e22;
+    --input: #1a1e22;
+    --outline: #0f1113;
+    --text: #E8EAED;
+    --error: #C2410C;
+    --success: #6BBF59;
+    --warning: #FFD21F;
+    --info: #4FD1E8;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#navbar {
+    background-color: var(--navbar);
+    padding-left: 29%; /* centers navbar (35% for 1440p, 29% for 1080p)*/
+}
+
+main {
+    background-color: var(--background);
+    color: var(--text);
+    padding: 1em;
+    flex: 1;
+}
+
+footer {
+    background-color: var(--footer);
+    color: var(--text);
+    padding: 1em;
+    text-align: center;
+}
+
+.card {
+    background-color: var(--card);
+    color: var(--text);
+    border: 1px solid var(--outline);
+    margin-bottom: 1em;
+}
+
+.btn-primary {
+    background-color: var(--orange);
+    color: var(--text);
+    border: none;
+
+    --bs-btn-hover-bg: var(--hover_orange);
+    --bs-btn-hover-color: var(--text);
+
+    --bs-btn-active-bg: var(--click_orange);
+    --bs-btn-active-color: var(--text);
+
+    --bs-btn-focus-shadow-rgb: 255, 140, 0;
+}
+
+a {
+    color: var(--orange);
+}
+
+a:hover {
+    color: var(--hover_orange);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    text-align: center;
+}
+
+.bigger {
+    font-size: 1.3em;
+}
+
+input, select, option, textarea {
+    background-color: var(--input) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--outline) !important;
+}
+
+input.form-control, select.form-select, textarea.form-control {
+    color-scheme: dark;
+}
+
+input.form-control::placeholder, textarea.form-control::placeholder {
+    color: #bdc5ce;
+    opacity: 1;
+}
+
+.ResultText {
+  white-space: pre-line;
+  margin-top: 1em;
+  padding: 0.8em 1em;
+  font-size: 1.1em;
+  line-height: 1.8;
+  border-left: 4px solid var(--hover_orange);
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.ResultText:empty {
+  display: none;
+}
+
+*:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed;
+}
+
+/* Tier box */
+.tier-box {
+  border-radius: 0.6em;
+  overflow: hidden;
+}
+
+.tier-box .card-header {
+  font-size: 1.6rem;
+  padding: 0.6em 1em;
+  border-bottom: 3px solid var(--hover_orange, orange);
+}
+
+/* Milestone box */
+.milestone-box {
+  height: 100%;
+  padding: 0.8em 1em;
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 0.5em;
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+
+.milestone-box:hover {
+  border-color: var(--hover_orange, orange);
+}
+
+/* Bold milestone name */
+.milestone-box .ms-name {
+  font-size: 1.25rem;
+  font-weight: bold;
+  padding-bottom: 0.4em;
+  margin-bottom: 0.5em;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+
+/* Items */
+.milestone-box label {
+  display: block;
+  padding: 0.2em 0;
+  cursor: pointer;
+}
+
+.milestone-box label:not(.ms-name) {
+  margin-left: 1.2em;
+}
+
+.milestone-box .form-check-input {
+  margin-right: 0.6em;
+  cursor: pointer;
+}
+
+/* Orange checkmarks */
+.milestone-box .form-check-input:checked {
+  background-color: var(--orange, orange);
+  border-color: var(--orange, orange);
+}
+
+/* Finished item */
+.milestone-box label:has(.item-check:checked) {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Finished milestone */
+.milestone-box:has(.ms-check:checked) {
+  border-color: var(--orange, orange);
+  background-color: rgba(255, 165, 0, 0.12);
+}
